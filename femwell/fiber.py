@@ -9,11 +9,11 @@ def zr(mfr, refractive_index, wavelength):
 def r_at(z, mfr, refractive_index, wavelength):
     if z == 0:
         return np.inf
-    return z * (1 + z / zr(mfr, refractive_index, wavelength))
+    return z * (1 + (zr(mfr, refractive_index, wavelength) / z) ** 2)
 
 
 def mfr_at(mfr, z, refractive_index, wavelength):
-    return mfr * np.sqrt(1 + z / zr(mfr, refractive_index, wavelength))
+    return mfr * np.sqrt(1 + (z / zr(mfr, refractive_index, wavelength)) ** 2)
 
 
 def e_field_gaussian(r, z, mfr, refractive_index, wavelength):
