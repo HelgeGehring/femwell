@@ -449,6 +449,8 @@ def mesh_from_OrderedDict(
 
         with contextlib.redirect_stdout(None):
             with tempfile.TemporaryDirectory() as tmpdirname:
+                # meshio can't read Gmsh 5's default MSH 4.2 (nschloe/meshio#1615).
+                gmsh.option.setNumber("Mesh.MshFileVersion", 4.1)
                 gmsh.write(f"{tmpdirname}/mesh.msh")
                 return meshio.read(f"{tmpdirname}/mesh.msh")
 
