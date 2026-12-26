@@ -84,7 +84,7 @@ q = e  # elementary charge (C)
 eps = 11.68 * epsilon_0 / 100  # relative permittivity of silicon (CV−1m−1 * 1m / 100 cm)
 kB = k  # Boltzmann constant (J/K)
 ni = 1e10  # intrinsic carriers (cm-3)
-T = 325  # Temperature (K)
+T = 300  # Temperature (K)
 
 # Units
 um = 1e-6
